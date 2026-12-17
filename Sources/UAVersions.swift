@@ -4,9 +4,9 @@ import Foundation
 ///
 /// Versions are stored **unreduced**, exactly as the vendor publishes them, so
 /// they can be compared against release feeds. The formatter reduces them to
-/// what each browser actually sends (`Chrome/158.0.0.0`, `Firefox/159.0`, …).
+/// what each browser actually sends (`Chrome/160.0.0.0`, `Firefox/162.0`, …).
 ///
-/// Last verified on **2026-11-09** (see ``lastVerified``) against:
+/// Last verified on **2026-12-15** (see ``lastVerified``) against:
 /// * Chrome — `versionhistory.googleapis.com` (stable channel, per platform)
 /// * Firefox — `product-details.mozilla.org`; Firefox for iOS — App Store lookup
 /// * Edge — `edgeupdates.microsoft.com/api/products` (stable, per platform)
@@ -19,7 +19,7 @@ import Foundation
 public enum UAVersions {
 
     /// The date the constants below were last checked against vendor feeds.
-    public static let lastVerified = "2026-11-09"
+    public static let lastVerified = "2026-12-15"
 
     // MARK: - Browsers
 
@@ -27,46 +27,46 @@ public enum UAVersions {
     /// its version is derived from the device's iOS version.
     public static let safariMacOS = "27.0"
 
-    /// Chrome stable on desktop (Windows/macOS). Sent reduced: `Chrome/156.0.0.0`.
-    public static let chrome = "158.0.8127.18"
+    /// Chrome stable on desktop (Windows/macOS). Sent reduced: `Chrome/160.0.0.0`.
+    public static let chrome = "160.0.8195.19"
     /// Chrome stable on Android. Also sent reduced since Chrome 110.
-    public static let chromeAndroid = "158.0.8127.22"
+    public static let chromeAndroid = "160.0.8195.35"
     /// Chrome stable on iOS. `CriOS/` is the one Chrome token that keeps the
     /// full four-part version. iOS ships on its own train.
-    public static let chromeIOS = "157.0.8103.37"
+    public static let chromeIOS = "159.0.8154.57"
 
     /// Firefox stable (desktop and Android share a version). Sent as
-    /// `Firefox/158.0` — Gecko only ever reports `<major>.0`.
-    public static let firefox = "159.0.1"
+    /// `Firefox/162.0` — Gecko only ever reports `<major>.0`.
+    public static let firefox = "162.0"
     /// Firefox for iOS, sent verbatim in `FxiOS/`.
-    public static let firefoxIOS = "160.0"
+    public static let firefoxIOS = "162.1"
 
-    /// Edge stable on desktop. Sent reduced: `Edg/157.0.0.0`.
-    public static let edge = "157.0.4341.42"
-    /// Edge stable on Android. Sent reduced: `EdgA/157.0.0.0`.
-    public static let edgeAndroid = "157.0.4341.42"
+    /// Edge stable on desktop. Sent reduced: `Edg/159.0.0.0`.
+    public static let edge = "159.0.4402.55"
+    /// Edge stable on Android. Sent reduced: `EdgA/158.0.0.0`.
+    public static let edgeAndroid = "158.0.4370.61"
     /// Edge for iOS, sent verbatim in `EdgiOS/`. Edge for iOS drops the
-    /// always-zero minor component (`157.0.4341.42` → `157.4341.42`).
-    public static let edgeIOS = "157.4341.42"
+    /// always-zero minor component (`159.0.4402.55` → `159.4402.56`).
+    public static let edgeIOS = "159.4402.56"
 
-    /// Opera stable on desktop. Sent reduced: `OPR/139.0.0.0`.
-    public static let opera = "139.0.6053.38"
-    /// Opera desktop major N is built on Chromium N + 16 (Opera 139 →
-    /// Chromium 155, per the Opera 139 changelog). Used to derive the embedded
+    /// Opera stable on desktop. Sent reduced: `OPR/142.0.0.0`.
+    public static let opera = "142.0.6098.32"
+    /// Opera desktop major N is built on Chromium N + 17 (Opera 142 →
+    /// Chromium 159, per the Opera 142 changelog). Used to derive the embedded
     /// `Chrome/` token when only the Opera version is overridden.
-    public static let operaChromiumOffset = 16
+    public static let operaChromiumOffset = 17
     /// Opera for Android, sent verbatim in `OPR/`.
-    public static let operaAndroid = "103.3.5234.91185"
+    public static let operaAndroid = "104.4.5262.91890"
     /// Opera for Android major N is built on roughly Chromium N + 48. Opera does
     /// not publish this mapping, so treat it as an estimate.
     public static let operaAndroidChromiumOffset = 48
     /// Opera for iOS, which still reports itself with the `OPT/` (Opera Touch) token.
-    public static let operaIOS = "6.8.2"
+    public static let operaIOS = "6.8.4"
 
     // MARK: - Operating systems
 
     /// The current iOS release. ``IOSDevice/init(osVersion:)`` defaults to it.
-    public static let iOS = "27.2.1"
+    public static let iOS = "27.3"
     /// The current Android release, used only when an ``AndroidDevice`` names a
     /// model (otherwise the frozen token is sent).
     public static let android = "17"

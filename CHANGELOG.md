@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The project follows [Se
 
 ### Changed
 
+- Bumped every default in `UAVersions` to the stable releases verified on 2026-12-15: Chrome 160.0.8195.19 / Android 160.0.8195.35 / iOS 159.0.8154.57, Firefox 162.0 / iOS 162.1, Edge 159.0.4402.55 / Android 158.0.4370.61 / iOS 159.4402.56, Opera 142.0.6098.32 / Android 104.4.5262.91890 / iOS 6.8.4, iOS 27.3. Eight defaults had fallen two or more majors behind, which failed the *Version freshness* workflow. Opera 142 is built on Chromium 159, so `operaChromiumOffset` is now 17 (was 16): an Opera desktop version override with no `chromiumVersion:` embeds one Chromium major higher than before.
 - Bumped every default in `UAVersions` to the stable releases verified on 2026-11-09: Chrome 158.0.8127.18 / Android 158.0.8127.22 / iOS 157.0.8103.37, Firefox 159.0.1 / iOS 160.0, Edge 157.0.4341.42 / Android 157.0.4341.42 / iOS 157.4341.42, Opera 139.0.6053.38 / Android 103.3.5234.91185 / iOS 6.8.2, iOS 27.2.1. Seven defaults had fallen two majors behind, which failed the *Version freshness* workflow.
 - Bumped every default in `UAVersions` to the stable releases verified on 2026-10-19: Chrome 156.0.8078.36 / Android 156.0.8078.39 / iOS 156.0.8078.33, Firefox 158.0 / iOS 158.1, Edge 155.0.4283.62 / Android 155.0.4283.61 / iOS 155.4283.48, Opera 137.0.6036.63 / Android 102.4.5206.90738, iOS 27.1. Edge for iOS had fallen two majors behind, which failed the *Version freshness* workflow.
 

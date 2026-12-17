@@ -53,11 +53,11 @@ struct CombinationTests {
 
     @Test("Defaults: Safari on IOSDevice() at UAVersions.iOS, frozen")
     func defaults() throws {
-        let expected = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1"
+        let expected = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.3 Mobile/15E148 Safari/604.1"
         #expect(try BrowserUserAgent().value == expected)
         #expect(BrowserUserAgent.default.value == expected)
         #expect(try BrowserUserAgent.builder().build().value == expected)
-        #expect(BrowserUserAgent.default.browserVersion == "27.2")
+        #expect(BrowserUserAgent.default.browserVersion == "27.3")
         #expect(IOSDevice().osVersion == UAVersions.iOS)
     }
 
@@ -75,17 +75,17 @@ struct CombinationTests {
         func ua(_ device: any UADevice, _ browser: any UABrowser) throws -> String {
             try BrowserUserAgent(device: device, browser: browser).value
         }
-        #expect(try ua(WindowsDevice(), ChromeBrowser()).contains("Chrome/158.0.0.0 Safari/537.36"))
-        #expect(try ua(AndroidDevice(), ChromeBrowser()).contains("Chrome/158.0.0.0 Mobile Safari/537.36"))
-        #expect(try ua(IOSDevice(), ChromeBrowser()).contains("iPhone OS 27_2_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/157.0.8103.37 "))
-        #expect(try ua(MacDevice(), FirefoxBrowser()).hasSuffix("rv:159.0) Gecko/20100101 Firefox/159.0"))
-        #expect(try ua(IOSDevice(), FirefoxBrowser()).contains("FxiOS/160.0 Mobile/15E148 Safari/605.1.15"))
-        #expect(try ua(WindowsDevice(), EdgeBrowser()).hasSuffix("Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0"))
-        #expect(try ua(AndroidDevice(), EdgeBrowser()).hasSuffix("Chrome/157.0.0.0 Mobile Safari/537.36 EdgA/157.0.0.0"))
-        #expect(try ua(IOSDevice(), EdgeBrowser()).contains("Version/27.0 EdgiOS/157.4341.42 Mobile/15E148 Safari/605.1.15"))
-        #expect(try ua(LinuxDevice(), OperaBrowser()).hasSuffix("Chrome/155.0.0.0 Safari/537.36 OPR/139.0.0.0"))
-        #expect(try ua(AndroidDevice(), OperaBrowser()).hasSuffix("Chrome/151.0.0.0 Mobile Safari/537.36 OPR/103.3.5234.91185"))
-        #expect(try ua(IOSDevice(), OperaBrowser()).hasSuffix("Version/27.0 Mobile/15E148 Safari/604.1 OPT/6.8.2"))
+        #expect(try ua(WindowsDevice(), ChromeBrowser()).contains("Chrome/160.0.0.0 Safari/537.36"))
+        #expect(try ua(AndroidDevice(), ChromeBrowser()).contains("Chrome/160.0.0.0 Mobile Safari/537.36"))
+        #expect(try ua(IOSDevice(), ChromeBrowser()).contains("iPhone OS 27_3_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/159.0.8154.57 "))
+        #expect(try ua(MacDevice(), FirefoxBrowser()).hasSuffix("rv:162.0) Gecko/20100101 Firefox/162.0"))
+        #expect(try ua(IOSDevice(), FirefoxBrowser()).contains("FxiOS/162.1 Mobile/15E148 Safari/605.1.15"))
+        #expect(try ua(WindowsDevice(), EdgeBrowser()).hasSuffix("Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"))
+        #expect(try ua(AndroidDevice(), EdgeBrowser()).hasSuffix("Chrome/158.0.0.0 Mobile Safari/537.36 EdgA/158.0.0.0"))
+        #expect(try ua(IOSDevice(), EdgeBrowser()).contains("Version/27.0 EdgiOS/159.4402.56 Mobile/15E148 Safari/605.1.15"))
+        #expect(try ua(LinuxDevice(), OperaBrowser()).hasSuffix("Chrome/159.0.0.0 Safari/537.36 OPR/142.0.0.0"))
+        #expect(try ua(AndroidDevice(), OperaBrowser()).hasSuffix("Chrome/152.0.0.0 Mobile Safari/537.36 OPR/104.4.5262.91890"))
+        #expect(try ua(IOSDevice(), OperaBrowser()).hasSuffix("Version/27.0 Mobile/15E148 Safari/604.1 OPT/6.8.4"))
         #expect(try ua(MacDevice(), SafariBrowser()).contains("Version/27.0 Safari/605.1.15"))
     }
 
@@ -96,7 +96,7 @@ struct CombinationTests {
         }
         #expect(try ua(AndroidDevice(), EdgeBrowser(version: "149.0.3967.70")).hasSuffix("Chrome/149.0.0.0 Mobile Safari/537.36 EdgA/149.0.0.0"))
         #expect(try ua(MacDevice(), EdgeBrowser(version: "140")).hasSuffix("Chrome/140.0.0.0 Safari/537.36 Edg/140.0.0.0"))
-        #expect(try ua(WindowsDevice(), OperaBrowser(version: "120.0.5543.61")).hasSuffix("Chrome/136.0.0.0 Safari/537.36 OPR/120.0.0.0"))
+        #expect(try ua(WindowsDevice(), OperaBrowser(version: "120.0.5543.61")).hasSuffix("Chrome/137.0.0.0 Safari/537.36 OPR/120.0.0.0"))
         #expect(try ua(WindowsDevice(), OperaBrowser(version: "120", chromiumVersion: "135.0.7049.115")).hasSuffix("Chrome/135.0.0.0 Safari/537.36 OPR/120.0.0.0"))
         #expect(try ua(AndroidDevice(), OperaBrowser(version: "90.1.4718.86211")).hasSuffix("Chrome/138.0.0.0 Mobile Safari/537.36 OPR/90.1.4718.86211"))
     }
